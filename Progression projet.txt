@@ -1,0 +1,7 @@
+StringToRole
+StringToTaxType
+StringToTaxPayer
+StringToTaxPeriod
+StringToUser
+StringToCalcStatus
+StringToAdminTask

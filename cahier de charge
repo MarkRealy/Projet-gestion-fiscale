@@ -1,0 +1,245 @@
+Contenu du Cahier des Charges pour le Projet de Gestion Fiscale
+Ce contenu est basé sur les informations que vous avez fournies, les estimations agiles, et structuré en s'inspirant du modèle de cahier des charges GHU TANA.
+
+Nom du Projet : Développement de l'Application de Gestion Fiscale
+Date de Début Estimée : 17 Février 2025
+Date d'Achèvement Prévue (pour le scope de 78.25 jours) : Estimée à partir du 17 Février 2025 + 78.25 jours ouvrés (soit environ 15-16 semaines de travail à temps plein, fin potentielle vers fin Mai/début Juin 2025, hors jours fériés/congés).
+Version : 1.0
+
+Table des Matières
+
+Contexte du Projet
+Objectifs du Projet
+Public Cible
+Technologies Envisagées
+Périmètre Fonctionnel (basé sur l'estimation agile de 78.25 jours)
+Fonctionnalités Détaillées par Module
+Exigences Non Fonctionnelles
+Livrables (pour le scope de 78.25 jours)
+Planning Prévisionnel Général (basé sur les sprints)
+Modalités de Suivi et de Validation
+Conclusion
+1. Contexte du Projet
+
+Actuellement, la gestion des processus fiscaux au sein du Ministère de l'Economie et des Finances, Direction Générale des Impôts (DGI), repose largement sur des procédures manuelles et des systèmes informatiques existants potentiellement vieillissants ou peu intégrés. Ce manque d'automatisation, de centralisation des données et d'harmonisation des procédures entre les différents services et types d'impôts  entraîne des inefficacités opérationnelles, des risques d'erreurs accrus, des délais de traitement potentiellement longs, un manque de visibilité en temps réel sur la conformité fiscale globale des contribuables, et des difficultés de suivi tant pour l'administration que pour les contribuables eux-mêmes. Le développement d'une nouvelle application de gestion fiscale vise à moderniser, simplifier, automatiser et fiabiliser l'ensemble de ces processus, en offrant une plateforme numérique unifiée et performante.
+
+2. Objectifs du Projet
+
+L'objectif principal est de développer une application web robuste, sécurisée et intuitive pour la gestion fiscale, permettant une transformation numérique significative des opérations de la DGI. Cette application permettra spécifiquement :
+
+Pour les contribuables : De disposer d'un accès simplifié et sécurisé à leur dossier fiscal, de consulter leurs informations déclaratives, de soumettre leurs déclarations fiscales en ligne de manière guidée et fiable, de visualiser et télécharger leurs avis d'imposition, et d'effectuer le suivi de leurs paiements effectués.
+Pour les administrateurs (Superadmin, Admin fiscal) : De bénéficier d'outils centralisés pour la gestion complète du système (gestion des utilisateurs, des rôles et permissions), la gestion et le suivi des contribuables, le paramétrage dynamique du système fiscal (création et mise à jour des types d'impôts, périodes fiscales, règles de calcul, statuts), la supervision et la validation des déclarations soumises, la génération et l'émission des avis d'imposition, l'enregistrement et le suivi des paiements reçus, et l'accès à des tableaux de bord et des statistiques pour une meilleure prise de décision et une gestion proactive de la conformité fiscale.
+Pour le système : D'assurer l'exactitude, la cohérence et la traçabilité de toutes les données et opérations fiscales. Le système doit garantir l'application correcte des règles de calcul fiscales basées sur une configuration centralisée et versionnée, réduire les risques d'erreur liés aux saisies manuelles, et fournir une piste d'audit complète de toutes les actions sensibles effectuées au sein de l'application.
+Amélioration Globale : D'améliorer l'efficacité globale des processus de gestion fiscale, de réduire les coûts opérationnels à terme, d'accroître la transparence pour les contribuables et de faciliter la conformité fiscale.
+3. Public Cible
+
+Les principaux utilisateurs de l'application seront :
+
+Contribuables : Personnes physiques et morales soumises à différentes obligations fiscales gérées par l'application. Ils interagiront principalement avec la partie front-office ou les fonctionnalités d'accès contribuable du système pour leurs déclarations et suivis.
+Administrateurs Fiscaux / Agents de l'Administration Fiscale : Personnel de la DGI chargé de l'administration quotidienne du système, de la gestion des contribuables, du traitement des déclarations, de la génération des avis, du suivi des paiements, et de l'application des réglementations fiscales. Ils utiliseront principalement le back-office.
+Super Administrateur : Utilisateur disposant des droits les plus élevés pour la configuration initiale, la gestion des utilisateurs de type administrateur, la gestion des rôles et permissions, et le paramétrage des données de référence critiques du système (comme les types d'impôts, règles fiscales générales, etc.). Il utilisera également le back-office avec des accès étendus.
+4. Technologies Envisagées
+
+Le projet s'appuiera sur une stack technologique moderne et largement adoptée, favorisant le développement rapide, la maintenabilité et la scalabilité :
+
+Backend :
+Langage : Java
+Framework : Spring Boot (incluant Spring MVC pour les APIs REST, Spring Data JPA pour l'accès aux données, Spring Security pour l'authentification et l'autorisation).
+ORM : Hibernate (fournisseur de JPA).
+Frontend :
+Framework/Bibliothèque : React (pour construire une interface utilisateur dynamique et réactive).
+UI Components : Material-UI (MUI) (pour fournir un ensemble cohérent et esthétique de composants d'interface utilisateur basés sur Material Design).
+Base de Données :
+SGBD : PostgreSQL (choisi pour sa robustesse, sa fiabilité, ses fonctionnalités avancées et sa nature open-source).
+Autres outils potentiels :
+Gestion de version : Git (avec une plateforme comme GitHub, GitLab ou Bitbucket pour l'hébergement du dépôt et la collaboration).
+Outils de build : Maven (pour la gestion des dépendances et le cycle de vie du build Java).
+Tests : Postman (pour tester les APIs REST), JUnit/Mockito (pour les tests unitaires et d'intégration Backend), Jest/React Testing Library (pour les tests Front-end).
+Documentation API : Swagger/OpenAPI (pour générer une documentation interactive des APIs REST).
+Conteneurisation (potentiel pour déploiement) : Docker.
+5. Périmètre Fonctionnel (basé sur l'estimation agile de 78.25 jours)
+
+Le projet adoptera une méthodologie de développement agile, organisée en sprints. Le périmètre fonctionnel décrit ci-dessous correspond à l'effort estimé à 78.25 jours ouvrés pour la phase de développement (hors déploiement en production, formation avancée ou reprise de données historiques non spécifiée dans les estimations).
+
+Le périmètre est découpé en sprints avec les objectifs et les estimations suivants :
+
+Sprint 0 : Initialisation, Analyse et Conception Détaillée (12 jours) 
+
+Revue et validation des technologies choisies, installation et configuration des environnements de développement et de test (5 jours).
+Analyse détaillée des besoins métier et techniques, rédaction des spécifications fonctionnelles et techniques (3 jours).
+Conception de l'architecture technique du système et finalisation du modèle de données (BDD) (2 jours).
+Création des User Stories principales pour les sprints futurs et maquettage initial de l'interface utilisateur (Figma ou autre outil) (1 jour).
+Sous-total Sprint 0 : 12 jours
+Sprint 1 : Noyau Utilisateurs & Contribuables (12.75 jours) 
+
+Analyse et conception détaillée des modules Utilisateur, Rôle et Contribuable (2 jours).
+Back-office :
+CRUD complet de l'entité Rôle (Model, Repo, DTOs, Mapper, Service, Ctrl) (1 jour).
+CRUD complet de l'entité Utilisateur (Model, Repo, DTOs, Mapper, Service, Ctrl), incluant la gestion du mot de passe sécurisé (hachage) (2.5 jours).
+Mise en place de la liaison entre Utilisateur et Rôle (0.5 jour).
+CRUD complet de l'entité Contribuable (Model, Repo, DTOs, Mapper, Service, Ctrl) (2.5 jours).
+Front-office :
+Interface de gestion des Rôles (Admin) (0.75 jour).
+Interface de gestion des Utilisateurs (Admin : création, liste, édition) (1 jour).
+Interface de gestion des Contribuables (Admin) (1 jour).
+Tests unitaires et d'intégration (Back-end et Front-end), débogage (1 jour).
+Rédaction du manuel utilisateur initial pour les modules développés dans ce sprint (0.5 jour).
+Sous-total Sprint 1 : 12.75 jours
+Sprint 2 : Paramétrage Fiscal de Base (11.75 jours) 
+
+Analyse et conception détaillée des modules TaxType, TaxPeriod, PaymentType, CalcStatus (2 jours).
+Back-office :
+CRUD complet de l'entité PaymentType (1.5 jours).
+CRUD complet de l'entité TaxType (incluant l'énumération PaymentScheduleType) (2 jours).
+CRUD complet de l'entité TaxPeriod (avec la logique de non-chevauchement et d'unicité que nous avons développée et testée, et la validation de l'année de début) (2.5 jours).
+CRUD complet de l'entité CalcStatus (avec gestion de l'unicité et des vérifications d'utilisation que nous avons développée et testée) (1 jour).
+Front-office :
+Interface de gestion PaymentType (Admin) (0.75 jour).
+Interface de gestion TaxType (Admin) (1 jour).
+Interface de gestion TaxPeriod (Admin) (1 jour).
+Interface de gestion CalcStatus (Admin) (0.5 jour).
+Tests et débogage (1 jour).
+Rédaction manuel (0.5 jour).
+Sous-total Sprint 2 : 11.75 jours
+Sprint 3 : Règles de Calcul et Données de Calcul (13.25 jours) 
+
+Analyse et conception détaillée des modules TaxRuleChange et TaxCalculationData (2 jours).
+Back-office :
+CRUD complet de l'entité TaxRuleChange (gestion des versions de règles, dates d'effet) (3 jours).
+CRUD complet de l'entité TaxCalculationData (liaison avec Contribuable, TaxType, TaxPeriod) (3.5 jours).
+Logique métier pour la sélection des règles fiscales applicables en fonction de la date effective, du type d'impôt, etc. (1.5 jours).
+Front-office :
+Interface gestion TaxRuleChange (Admin) (1.25 jours).
+Interface saisie/consultation TaxCalculationData (Admin/Contribuable, selon le flux défini) (1 jour).
+Tests et débogage (0.75 jour).
+Rédaction manuel (0.25 jour).
+Sous-total Sprint 3 : 13.25 jours
+Sprint 4 : Calcul, Avis d'Imposition et Déclarations (13.5 jours) 
+
+Analyse et conception détaillée du module Assessment et du processus de déclaration (2 jours).
+Back-office :
+Entité Assessment (Avis d'Imposition) : CRUD de base (1.25 jours).
+Logique de calcul d'impôt (utilisation des TaxCalculationData et TaxRuleChange applicables) (2.5 jours).
+Génération de l'Assessment suite au calcul (intégration des résultats de calcul) (1.5 jours).
+API pour la soumission de déclaration par le contribuable (gestion de la réception des données, déclenchement du calcul et de la génération de l'assessment) (1.5 jours).
+Front-office :
+Interface de déclaration fiscale pour le contribuable (formulaire guidé de saisie des TaxCalculationData) (2 jours).
+Affichage de l'Avis d'Imposition (Assessment) pour le Contribuable et l'Admin (consultation, potentiel téléchargement PDF) (1.5 jours).
+Tests et débogage (1 jour).
+Rédaction manuel (0.25 jour).
+Sous-total Sprint 4 : 13.5 jours
+Sprint 5 : Paiements et Suivi (10 jours) 
+
+Analyse et conception détaillée du module Payment et des Tableaux de bord (2 jours).
+Back-office :
+Entité Payment : CRUD de base et liaison avec Assessment, PaymentType (2.5 jours).
+API pour l'enregistrement de paiement (Admin ou intégration externe si applicable) (1 jour).
+Développement des données et des agrégations nécessaires pour les Tableaux de bord (1.5 jours).
+Front-office :
+Interface d'enregistrement/suivi des Paiements (Admin) (1 jour).
+Tableaux de bord de base (Admin : statuts paiements ; Contribuable : ses impôts/paiements) (1 jour).
+Tests et débogage (0.75 jour).
+Rédaction manuel (0.25 jour).
+Sous-total Sprint 5 : 10 jours
+Sprint 6 : Finalisation, Sécurité et Tests Approfondis (5 jours) 
+
+Design & UX : Revue et polissage final de l'interface utilisateur (UX) pour assurer une expérience cohérente et intuitive (1 jour).
+Fonctionnalités Transversales :
+Mise en place de logs d'audit granulaires pour les actions sensibles (connexion, création/modification/suppression d'entités critiques) (1 jour).
+Revue de sécurité exhaustive du code et de la configuration, application des corrections (1 jour).
+Tests d'Acceptation Utilisateur (UAT) finaux par les référents métier de la DGI et documentation des résultats (2 jours).
+Sous-total Sprint 6 : 5 jours
+Total Scope (Développement) : 78.25 jours 
+
+6. Fonctionnalités Détaillées par Module (exemples illustratifs)
+
+Cette section détaillera les fonctionnalités listées dans le périmètre sprint par sprint.
+
+Gestion des Utilisateurs et des Rôles (Sprint 1)
+Objectif : Fournir une base sécurisée pour la gestion des accès à l'application.
+Fonctionnalités (Superadmin) : Création, lecture, mise à jour, suppression des rôles prédéfinis (SUPERADMIN, ADMIN FISCAL, CONTRIBUABLE). Définition et gestion des permissions associées à chaque rôle (les permissions spécifiques devront être définies en détail lors du Sprint 0/1).
+Fonctionnalités (Admin Fiscal) : Création de nouveaux comptes utilisateurs (agents fiscaux, contribuables si l'auto-inscription n'est pas implémentée initialement), consultation, modification des informations des utilisateurs (nom, contact), activation/désactivation de comptes, assignation d'un rôle à un utilisateur, procédure sécurisée de réinitialisation de mot de passe pour les utilisateurs gérés.
+Fonctionnalités (Tous Utilisateurs) : Processus de connexion sécurisé (authentification par identifiant/mot de passe, gestion des sessions), déconnexion. Consultation et modification de son propre profil (informations personnelles, changement de mot de passe actuel).
+Gestion des Contribuables (Sprint 1)
+Objectif : Centraliser les informations d'identification des entités fiscales.
+Fonctionnalités (Admin Fiscal) : Enregistrement complet d'un nouveau contribuable (personne physique ou morale) avec les informations essentielles : Numéro d'Identification Fiscale (NIF), nom/raison sociale, date de création/naissance, type d'entité juridique, adresse, informations de contact (email, téléphone), détermination et enregistrement du régime fiscal applicable (si pertinent et déterminé à ce stade). Consultation et modification de toutes les informations d'un contribuable existant. Recherche et filtrage des contribuables par divers critères (NIF, nom, type, etc.).
+Gestion du Paramétrage Fiscal (Sprint 2)
+Objectif : Permettre à l'administration de configurer et d'adapter le système aux différentes taxes et périodes fiscales sans modification du code.
+Fonctionnalités (Admin Fiscal / Superadmin) :
+CRUD pour les TaxType : Définir les différents types d'impôts/taxes gérés par l'application (ex: Impôt sur les Sociétés, TVA, Impôt sur le Revenu...). Inclure un nom, une description, et associer un type d'échéancier de paiement (annuel, trimestriel, mensuel - en utilisant l'énumération PaymentScheduleType).
+CRUD pour les TaxPeriod : Définir les périodes fiscales applicables pour chaque type d'impôt. Inclure l'année fiscale (tperYear), la date de début (startDate) et la date de fin (endDate) de la période. Implémenter et valider la logique métier de non-chevauchement des périodes pour un même type d'impôt, l'unicité d'une période (année+dates), et la validation que l'année de début correspond à l'année fiscale déclarée (tperYear).
+CRUD pour les PaymentType : Définir les modes de paiement gérés (ex: Virement Bancaire, Chèque, Espèces, Paiement en ligne si implémenté...).
+CRUD pour les CalcStatus : Définir les différents statuts possibles pour un calcul ou un avis d'imposition (ex: "En cours", "Calculé", "Validé", "Payé", "Annulé"...). Gérer l'unicité de la description du statut (insensible à la casse) et les vérifications d'utilisation avant suppression.
+Gestion des Règles et Données de Calcul (Sprint 3)
+Objectif : Gérer les paramètres variables (taux, seuils) qui définissent le calcul de l'impôt et permettre la saisie des données brutes par le contribuable ou l'admin.
+Fonctionnalités (Admin Fiscal / Superadmin) : CRUD pour les TaxRuleChange : Définir les règles de calcul qui varient dans le temps (taux d'imposition, montants forfaitaires, seuils d'application, abattements...). Chaque règle doit avoir une date d'effet (effectiveDate) pour permettre au système de sélectionner la règle correcte pour une période fiscale donnée. Gestion des différentes versions d'une règle si elle évolue dans le temps.
+Fonctionnalités (Admin Fiscal / Contribuable) : Saisie, consultation et modification des TaxCalculationData : Les données brutes fournies par le contribuable ou saisies par l'administration qui serviront de base au calcul de l'impôt (ex: chiffre d'affaires, bénéfices, dépenses déductibles, revenus divers...). Ces données sont liées à un contribuable, un type d'impôt et une période fiscale spécifique.
+Processus de Déclaration et Calcul d'Impôts (Sprint 4)
+Objectif : Permettre aux contribuables de déclarer leurs revenus/activités et au système de calculer l'impôt dû.
+Fonctionnalités (Contribuable) : Accès à une interface utilisateur guidée (potentiellement un formulaire dynamique basé sur le type d'impôt et la période) pour saisir ou téléverser leurs TaxCalculationData. Soumission sécurisée de la déclaration une fois complétée. Consultation de l'historique de ses déclarations soumises.
+Fonctionnalités (Système / Back-office) : Développement de la logique de calcul complexe qui, pour un contribuable, un type d'impôt et une période donnée, sélectionne les TaxRuleChange applicables en fonction de leurs dates d'effet et utilise les TaxCalculationData soumises pour calculer l'impôt dû. Traçabilité et enregistrement des paramètres et du résultat du calcul.
+Gestion des Avis d'Imposition (Assessment) (Sprint 4)
+Objectif : Générer le document officiel notifiant le contribuable du montant de son impôt.
+Fonctionnalités (Système / Admin Fiscal) : Génération automatique d'un avis d'imposition (Assessment) une fois le calcul de l'impôt effectué. Possibilité pour l'Admin Fiscal de générer manuellement un avis si nécessaire (ex: redressement).
+Fonctionnalités (Contribuable / Admin Fiscal) : Consultation des avis d'imposition générés (via l'interface utilisateur). Possibilité de télécharger l'avis d'imposition au format PDF.
+Gestion des Paiements (Sprint 5)
+Objectif : Enregistrer et suivre les paiements effectués par les contribuables.
+Fonctionnalités (Admin Fiscal) : Interface pour l'enregistrement manuel des paiements reçus (type de paiement, montant, date, référence bancaire/chèque, liaison avec un ou plusieurs avis d'imposition correspondants). Consultation et modification des enregistrements de paiement. Recherche et filtrage des paiements. Processus (manuel ou assisté) de rapprochement des paiements avec les avis d'imposition dus.
+Fonctionnalités (Contribuable) : Consultation de l'historique de ses paiements enregistrés dans le système, avec l'indication des avis d'imposition auxquels ils sont liés.
+(Optionnel pour ce scope initial) : Interfaces ou APIs pour une potentielle intégration future avec des systèmes de paiement en ligne.
+Tableaux de Bord et Suivi (Sprint 5)
+Objectif : Fournir une vue d'ensemble et des indicateurs clés pour les administrateurs et les contribuables.
+Fonctionnalités (Admin Fiscal) : Tableaux de bord synthétiques présentant l'état des déclarations (soumises, en cours de traitement, calculées, validées...), le suivi des paiements (montants dus totaux, montants payés, retards), et des statistiques de base (nombre d'utilisateurs, de contribuables, de déclarations par période/type d'impôt).
+Fonctionnalités (Contribuable) : Tableau de bord personnel présentant un résumé de sa situation fiscale : déclarations en cours, avis d'imposition en attente de paiement, historique des paiements.
+7. Exigences Non Fonctionnelles
+
+Ces exigences définissent la qualité et les contraintes techniques du système au-delà des fonctionnalités pures.
+
+Performance : Le système doit offrir des temps de réponse acceptables pour les opérations courantes, même avec un volume important de données (ex: affichage des listes, consultation d'un avis, soumission d'une déclaration). Le calcul d'impôt doit être effectué dans un délai raisonnable. La capacité à gérer un certain nombre d'utilisateurs concurrents (à définir précisément lors de l'analyse détaillée) doit être garantie.
+Sécurité : Le système doit être protégé contre les vulnérabilités web les plus courantes (injections SQL, XSS, CSRF, etc.) conformément aux recommandations de l'OWASP Top 10. L'authentification des utilisateurs doit être forte, et la gestion des sessions sécurisée. Les données sensibles (mots de passe hachés, informations fiscales critiques) doivent être protégées. Une gestion fine des droits d'accès basée sur les rôles (RBAC) doit être mise en place pour garantir que chaque utilisateur n'accède qu'aux fonctionnalités et données pour lesquelles il est autorisé. Toutes les actions sensibles doivent être journalisées (logs d'audit).
+Maintenabilité : Le code source doit être clair, bien structuré, commenté et respecter des conventions de codage cohérentes. L'architecture (microservices potentiels, ou architecture monolithique modulaire) doit faciliter les évolutions futures et la correction des anomalies. La documentation technique doit être tenue à jour.
+Ergonomie et Expérience Utilisateur (UX) : L'interface utilisateur (UI) doit être intuitive, facile à naviguer et agréable visuellement pour tous les types d'utilisateurs (contribuables et administrateurs). Le design doit être cohérent sur l'ensemble de l'application. Les messages d'erreur, de succès et d'information doivent être clairs et aider l'utilisateur.
+Fiabilité et Robustesse : Le système doit être capable de gérer les erreurs de manière gracieuse (par exemple, grâce à GlobalExceptionHandler), de prévenir la perte de données et de fonctionner de manière stable. Les validations (côté Front-end et surtout Back-end) doivent garantir l'intégrité des données.
+Scalabilité (Potentielle) : Bien que le périmètre initial soit défini, l'architecture devrait pouvoir être mise à l'échelle horizontalement pour gérer une augmentation future du nombre d'utilisateurs et de données.
+Compatibilité : L'application web doit fonctionner correctement sur les versions récentes des principaux navigateurs web (Chrome, Firefox, Edge, Safari). Un design responsive (ou au moins adapté aux tablettes et ordinateurs de bureau) est souhaitable.
+8. Livrables (pour le scope de 78.25 jours)
+
+Les principaux livrables attendus à la fin de la phase de développement de 78.25 jours sont :
+
+Application Web Fonctionnelle : Le code source complet de l'application Back-end (Spring Boot) et Front-end (React) implémentant toutes les fonctionnalités définies dans les sprints 0 à 6.
+Environnement de Développement/Test : Les scripts et configurations nécessaires pour mettre en place l'environnement de développement et de test.
+Code Source Complet : L'accès au dépôt Git contenant l'historique complet des révisions du code source. Le code devra être suffisamment documenté (commentaires, structure claire).
+Documentation :
+Manuel utilisateur de base couvrant l'utilisation des fonctionnalités implémentées pour les différents profils (Contribuable, Admin Fiscal).
+Documentation technique succincte décrivant l'architecture globale, le modèle de données (schéma BDD), et les aspects clés de l'implémentation.
+Documentation de l'API REST générée (Swagger/OpenAPI).
+Rapports de Tests : Synthèse des tests unitaires, d'intégration, et des résultats des Tests d'Acceptation Utilisateur (UAT) menés lors du Sprint 6.
+(Hors scope de 78.25 jours initial) : Scripts et procédures de déploiement en environnement de production, activités de déploiement effectives, formation utilisateur avancée, reprise de données historiques.
+
+9. Planning Prévisionnel Général (basé sur les sprints)
+
+Le planning s'articule autour des sprints définis dans la section 5. La durée totale estimée pour le développement du périmètre décrit est de 78.25 jours ouvrés. En considérant une équipe de développement à temps plein, cela représente environ 15 à 16 semaines de travail.
+
+Sprint 0 : Initialisation, Analyse et Conception Détaillée (12 jours)
+Sprint 1 : Noyau Utilisateurs & Contribuables (12.75 jours)
+Sprint 2 : Paramétrage Fiscal de Base (11.75 jours)
+Sprint 3 : Règles de Calcul et Données de Calcul (13.25 jours)
+Sprint 4 : Calcul, Avis d'Imposition et Déclarations (13.5 jours)
+Sprint 5 : Paiements et Suivi (10 jours)
+Sprint 6 : Finalisation, Sécurité et Tests Approfondis (5 jours)
+Le planning détaillé par tâche au sein de chaque sprint est disponible dans les estimations (images fournies). Ce planning prévisionnel servira de feuille de route, mais l'approche agile permettra des ajustements si nécessaire en fonction des retours et des apprentissages de chaque sprint.
+
+10. Modalités de Suivi et de Validation
+
+Le projet suivra les principes agiles pour assurer un suivi itératif et une validation continue :
+
+Cérémonies Agiles : Mises en place de réunions de planification en début de chaque sprint, mêlées quotidiennes (Daily Stand-ups) pour le suivi de l'avancement et l'identification des obstacles, démonstrations en fin de sprint (Sprint Review) pour présenter les fonctionnalités complétées et recueillir les retours, et rétrospectives de sprint pour analyser ce qui a bien fonctionné et les axes d'amélioration.
+Outils de Suivi : Utilisation d'un outil de gestion de projet agile (tel que Jira, Trello, Asana, ou un simple tableur partagé avec des colonnes pour les User Stories, les tâches, les statuts, les estimations, etc.) pour visualiser l'avancement, gérer le backlog et suivre les tâches.
+Validation Continue : Chaque User Story ou ensemble de fonctionnalités développées lors d'un sprint sera soumis à une validation par le Product Owner (ou un représentant métier clé de la DGI) sur la base des critères d'acceptation définis en amont. Les retours seront intégrés dans les sprints suivants.
+Tests d'Acceptation Utilisateur (UAT) : Une phase dédiée d'UAT est prévue en fin de développement (Sprint 6) pour permettre aux utilisateurs finaux de tester l'application dans des conditions proches de la production et de valider que le système répond à leurs besoins opérationnels.
+Communication : Une communication régulière et transparente sera maintenue entre l'équipe de développement et les parties prenantes de la DGI.
+11. Conclusion
+
+Le projet de développement de l'Application de Gestion Fiscale représente une initiative clé pour moderniser et optimiser les opérations de la Direction Générale des Impôts. En remplaçant les processus manuels et les systèmes fragmentés par une plateforme web unifiée, sécurisée et intuitive, l'application améliorera l'efficacité administrative, renforcera la conformité fiscale, et offrira une meilleure expérience aux contribuables.
+
+En adoptant une méthodologie de développement agile et en se concentrant sur le périmètre fonctionnel détaillé dans ce cahier des charges, l'objectif est de livrer une solution de haute qualité, alignée sur les besoins de la DGI, dans le cadre d'un effort de développement estimé à 78.25 jours. La réussite de ce projet contribuera significativement à la transformation numérique de l'administration fiscale.

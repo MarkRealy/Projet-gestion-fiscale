@@ -1,0 +1,470 @@
+Table des matières
+Liste des tableaux ...................................................... ii
+
+Liste des figures ...................................................... iii
+
+Glossaire ............................................................... iv
+
+Avant-propos .......................................................................................................... 1
+L’IT University ...................................................................................... 1
+
+L’Institution/Entreprise d’accueil ............................................ 2
+
+Remerciements (exemple) .................................................... 2
+
+Introduction .............................................................................................. 3
+1 Présentation du projet .................................................................... 4
+1.1 Objectifs du projet ............................................................................ 4
+1.2 Planning de réalisation .................................................................... 4
+1.3 Technologies utilisées ..................................................................... 5
+2 Réalisation de l’application .................................................... 6
+2.1 Analyse et conception .................................................................... 6
+2.1.1 Analyse de l'existant ................................................................... 6
+2.1.2 Conception de l’application .................................................... 6
+2.2 Développement par fonctionnalité ou module ....................... 7
+2.2.1 Module ou Fonctionnalité numéro 1 ..................................... 7
+2.2.2 Module ou Fonctionnalité numéro 2 ..................................... 7
+2.2.3 Gestion des utilisateurs ......................................................... 7
+2.3 État d’Analyse et Statistiques ................................................... 8
+2.3.1 État numéro 1 ............................................................................ 8
+2.3.2 État numéro 2 ............................................................................ 8
+2.3.3 Statistique numéro 1 ................................................................ 8
+2.4 Problèmes rencontrés et solutions .......................................... 9
+3 Évaluation du projet et connaissances acquises ............... 10
+3.1 Bilan pour l'entreprise ................................................................... 10
+3.2 Bilan personnel .............................................................................. 10
+3.3 Extension et évolution de l’application .................................. 10
+Conclusion ............................................................................................. 11
+Bibliographie ....................................................................................... 12
+Annexe ..................................................................................................... i
+
+
+
+
+Introduction
+Dans un monde en constante évolution numérique, les administrations publiques se trouvent confrontées à de nouveaux défis en matière de gestion, de transparence et d'efficacité. La modernisation des systèmes d’information est devenue une priorité stratégique afin de répondre aux exigences croissantes des citoyens, d’optimiser les ressources publiques et de lutter contre la fraude fiscale. C’est dans cette dynamique que s’inscrit le présent projet de développement d’une application web de gestion fiscale, réalisé au sein de la Direction Générale des Impôts (DGI).
+
+Traditionnellement, les processus fiscaux sont souvent longs, fastidieux, manuels et source d’erreurs. L’absence d’un système centralisé de gestion numérique limite la performance des services fiscaux, que ce soit en matière de gestion des contribuables, de calculs d’impôt, de supervision ou d’analyse statistique. En réponse à ces lacunes, ce projet vise à proposer une solution innovante et adaptée aux besoins réels de la DGI : un système d'information automatisé, structuré autour de rôles utilisateurs (Super Admin, Admin, Contribuable), permettant la gestion, la consultation et le suivi des obligations fiscales de manière centralisée et sécurisée.
+
+Ce travail de fin d’études s’inscrit dans le cadre de l'obtention de la licence professionnelle en Informatique de Gestion à l'IT University, et a été mené selon une approche de développement agile et modulaire, en collaboration avec l’institution d’accueil.
+
+Ce mémoire présente les étapes majeures de la réalisation du projet, depuis l’analyse du besoin jusqu’au développement de l’application, en passant par la conception, la programmation, les tests et les évaluations. Il se veut également un retour d'expérience sur les connaissances acquises, les défis techniques surmontés, et les compétences pratiques développées.
+
+
+
+
+Chapitre 1 : Présentation du projet
+1.1 Objectifs du projet
+Le projet consiste à concevoir et développer une application web moderne permettant une gestion numérique efficace de l’impôt au sein de la Direction Générale des Impôts (DGI). L’objectif principal est de digitaliser le processus de gestion des contribuables afin de le rendre plus rapide, plus fiable et plus transparent.
+
+Les objectifs spécifiques sont :
+
+Automatiser la gestion des informations fiscales des contribuables.
+
+Permettre aux agents administratifs d’accéder rapidement aux données fiscales.
+
+Offrir aux contribuables un espace personnel pour consulter leurs impôts, effectuer des simulations et suivre leur situation fiscale.
+
+Améliorer le suivi, la supervision et la prise de décision à travers des statistiques fiscales en temps réel.
+
+Mettre en place un système sécurisé avec des rôles définis (Super Admin, Admin, Contribuable).
+
+Ce projet répond à un besoin réel de modernisation de l'administration publique, dans un contexte où la transformation numérique devient un levier stratégique pour l'efficacité de la gouvernance.
+
+1.2 Planning de réalisation
+La réalisation du projet a été structurée selon une méthodologie agile, avec une organisation du travail en sprints répartis sur une durée totale estimée de 78,25 jours ouvrables.
+
+Étapes principales du projet :
+Étapes	Description	Durée estimée
+Analyse du besoin	Étude des processus fiscaux de la DGI	7 jours
+Rédaction du cahier des charges	Spécification fonctionnelle et technique	4 jours
+Conception de la base de données	Modélisation et création PostgreSQL	3 jours
+Conception de l’interface	Maquettes et structure du frontend	5 jours
+Développement backend (Admin)	Authentification, gestion des contribuables, calcul impôt	15 jours
+Développement frontend (Admin)	Interface web, formulaire, tableaux, dashboards	12 jours
+Développement backend (Contribuable)	Accès aux données fiscales personnelles, simulation	10 jours
+Développement frontend (Contribuable)	Interface contribuable, responsive, interaction	8 jours
+Intégration et tests	Tests fonctionnels, correction de bugs	7 jours
+Rédaction de la documentation	Cahier de charges, rapport technique, mémoire	7,25 jours
+
+Une image de planification Gantt et agile a été utilisée pour répartir les tâches efficacement.
+
+1.3 Technologies utilisées
+La sélection des technologies s’est faite sur la base de leur robustesse, de leur pérennité et de leur compatibilité avec les besoins du projet.
+
+Technologies Back-End :
+Java 17 : langage de programmation principal pour le backend.
+
+Spring Boot 3.4.3 : framework pour le développement rapide d’APIs REST.
+
+Spring Security (prévu) : gestion de l’authentification et des autorisations.
+
+PostgreSQL 17 : système de gestion de base de données relationnelle.
+
+Maven : outil de gestion de dépendances.
+
+Technologies Front-End :
+React + TypeScript : bibliothèque moderne pour construire l’interface utilisateur.
+
+Vite : outil de build rapide et moderne.
+
+Material UI + Styled Components : pour une interface moderne, responsive et personnalisable.
+
+React Query + Context API : pour la gestion des états et des appels API.
+
+Outils et Environnement :
+Visual Studio Code (VSCode) : environnement de développement.
+
+Postman : test des endpoints REST API.
+
+Git / GitHub : versioning du code source.
+
+Figma (éventuellement) : création des maquettes de l’interface.
+
+Docker (prévu en extension) : pour la conteneurisation et le déploiement.
+
+Ces technologies ont permis de construire une solution moderne, performante, sécurisée, et extensible, conforme aux standards actuels du développement web.
+
+
+Chapitre 2 : Réalisation de l’application
+2.1 Analyse et conception
+2.1.1 Analyse de l'existant
+La Direction Générale des Impôts (DGI) repose encore majoritairement sur des procédures manuelles pour la gestion des contribuables, le calcul des impôts et le suivi des paiements. Cette méthode, bien que familière pour les agents, présente de nombreux inconvénients :
+
+Risque élevé d’erreurs humaines dans le calcul des montants et la saisie des données.
+
+Lenteur dans la recherche des dossiers, l’édition des documents fiscaux et la communication des informations aux contribuables.
+
+Difficulté à assurer une transparence et une traçabilité des opérations fiscales.
+
+Absence de statistiques précises en temps réel pour orienter les décisions stratégiques.
+
+Des outils bureautiques comme Excel sont parfois utilisés, mais sans intégration centralisée ni système sécurisé d’authentification ou de gestion de rôles.
+
+Constat : Il est impératif de moderniser le système par la mise en place d’une application web centralisée, sécurisée et interactive, adaptée à trois profils distincts : Contribuable, Admin, et Super Admin.
+
+2.1.2 Conception de l’application
+La conception a été réalisée en suivant la démarche UML (Unified Modeling Language), en partant des besoins fonctionnels exprimés et en les traduisant par des diagrammes clairs.
+
+a. Architecture globale
+
+L’architecture est divisée selon le principe MVC (Modèle-Vue-Contrôleur), avec une séparation claire entre :
+
+Backend (Spring Boot + PostgreSQL)
+
+Frontend Web (React + MUI)
+
+Frontend Mobile (React Native)
+
+b. Cas d’utilisation principaux (Use Cases)
+
+Connexion sécurisée par rôle.
+
+Consultation du profil fiscal du contribuable.
+
+Création, modification, suppression de fiches fiscales par l’admin.
+
+Validation et supervision des données par le Super Admin.
+
+Génération automatique des montants à payer.
+
+Visualisation de tableaux de bord statistiques.
+
+c. Diagrammes UML réalisés :
+
+Diagramme de cas d’utilisation.
+
+Diagramme de classes.
+
+Diagramme de séquence.
+
+Diagramme de composants.
+
+d. Modèle de base de données relationnelle :
+
+Le schéma conceptuel (MCD) a été transformé en un schéma relationnel (MPD) respectant la normalisation. Les principales entités sont :
+
+Utilisateur : gère les comptes, les rôles, les mots de passe.
+
+Contribuable : données personnelles, historique fiscal.
+
+Fiche fiscale : contient les données de calculs d’impôts.
+
+Paiement : suivi des règlements.
+
+Statistiques : stockage des données agrégées.
+
+2.2 Développement par fonctionnalité ou module
+Le développement s’est effectué de manière modulaire et itérative, selon la planification agile définie. Les composants sont clairement séparés et testables individuellement.
+
+2.2.1 Module 1 – Authentification et gestion des rôles
+Interface de connexion avec distinction des rôles (admin, contribuable, super admin).
+
+Système d’identification par mot de passe chiffré.
+
+Redirection vers un tableau de bord propre à chaque profil.
+
+Utilisation du Context API et de React Query pour le frontend.
+
+2.2.2 Module 2 – Fiches fiscales et calcul d’impôts (Admin)
+Création et mise à jour des fiches fiscales via formulaire dynamique.
+
+Calcul automatisé des impôts sur revenus, bénéfices ou propriétés.
+
+Interface utilisateur intuitive avec gestion des erreurs.
+
+Sauvegarde en base via des endpoints REST API sécurisés.
+
+2.2.3 Module 3 – Gestion des utilisateurs
+Liste des contribuables, avec filtres et pagination.
+
+Ajout/suppression de comptes.
+
+Attribution de rôles.
+
+Sécurité renforcée (middleware de protection backend, guard frontend).
+
+2.3 État d’analyse et statistiques
+2.3.1 État numéro 1 – Liste des impôts par année
+Génération dynamique de la liste des impôts par période fiscale.
+
+Export possible en PDF pour usage administratif.
+
+Comparaison année par année.
+
+2.3.2 État numéro 2 – Historique des paiements
+Vue détaillée de tous les paiements effectués par un contribuable.
+
+Synthèse des montants totaux et restants.
+
+Tri par date, type d’impôt, statut de paiement.
+
+2.3.3 Statistique numéro 1 – Tableau de bord global
+Statistiques sur :
+
+Nombre total de contribuables enregistrés
+
+Recettes fiscales par mois
+
+Montants recouvrés vs montants à recouvrer
+
+Diagrammes circulaires et barres générés avec chart.js côté frontend.
+
+2.4 Problèmes rencontrés et solutions
+Problème	Cause	Solution apportée
+Difficulté d’intégration JWT avec Spring Security	Problèmes de dépendances circulaires	Découpage du code en modules indépendants et utilisation de services dédiés
+Problème de communication entre frontend React et backend Spring	Mauvaise configuration CORS	Ajout d’un bean global CORS sur le backend
+Base de données PostgreSQL non initialisée correctement	Scripts SQL manquants	Création manuelle des données de test et migration Liquibase
+Surcharge des composants React lors de la gestion de l’état	Utilisation excessive du State global	Passage à React Query avec Context API pour une meilleure scalabilité
+
+
+
+Chapitre 3 : Évaluation du projet et connaissances acquises
+3.1 Bilan pour l’entreprise
+Le développement de cette application web de gestion fiscale constitue une avancée significative pour la Direction Générale des Impôts (DGI). Elle permet non seulement de moderniser la gestion des contribuables, mais aussi d’optimiser les performances des agents administratifs à travers des outils numériques adaptés. Les retours préliminaires des utilisateurs internes sont globalement positifs.
+
+Principaux bénéfices pour la DGI :
+
+Centralisation et fiabilisation des données fiscales : les données sont désormais structurées, stockées et consultables de manière sécurisée via une interface conviviale.
+
+Gain de temps considérable : automatisation des tâches chronophages comme les calculs d’impôt, la génération de reçus ou les recherches de fiches.
+
+Amélioration de la transparence : chaque opération est tracée, les droits d’accès sont bien définis selon le rôle (contribuable, admin, super admin).
+
+Meilleure visibilité décisionnelle : les statistiques fiscales générées en temps réel permettent d'orienter les décisions stratégiques.
+
+Adaptabilité : la modularité de l’application permet une évolution progressive vers d'autres services fiscaux, voire vers une plateforme nationale.
+
+Impact organisationnel :
+
+Meilleure coordination interservices.
+
+Réduction des erreurs humaines.
+
+Initiation des agents à la culture numérique.
+
+3.2 Bilan personnel
+Ce projet m’a permis de renforcer mes compétences en développement logiciel à plusieurs niveaux. J’ai pu découvrir, expérimenter et maîtriser des technologies modernes tout en menant à bien un projet concret à fort enjeu.
+
+a. Compétences techniques acquises
+Backend (Java, Spring Boot) : gestion des APIs RESTful, sécurisation avec Spring Security, gestion des entités JPA et configuration PostgreSQL.
+
+Frontend Web (React + TypeScript) : mise en place de composants dynamiques, consommation d’APIs, gestion d’état via React Query et Context API, usage de Material UI.
+
+Architecture logicielle : structuration modulaire du code, séparation des responsabilités, respect du pattern MVC.
+
+Méthodologie agile : estimation, planification par sprints, itérations successives avec livraisons fonctionnelles.
+
+Déploiement et outils : usage de Postman, Git, intégration locale de base de données PostgreSQL, environnement Vite pour le frontend.
+
+b. Compétences transversales développées
+Autonomie : j’ai su gérer le projet depuis la conception jusqu’à la réalisation technique complète, avec un minimum d’assistance extérieure.
+
+Capacité d’analyse : j’ai appris à comprendre les besoins métier de la DGI et à les transformer en solutions techniques viables.
+
+Résolution de problèmes : j’ai été confronté à des erreurs de compilation, des conflits de dépendances, des erreurs de logique métier, et j’ai su les corriger par moi-même.
+
+Rigueur documentaire : la rédaction du cahier des charges, des spécifications techniques et du présent mémoire m’a appris à mieux formaliser les livrables.
+
+3.3 Extension et évolution de l’application
+L’application, bien que fonctionnelle, a été conçue pour être évolutive. Plusieurs axes d’amélioration et d’extension ont été identifiés :
+
+Ajout de modules spécifiques à d'autres types d’impôts : impôt foncier, TVA, etc.
+
+Mise en place d’un système de notification (e-mail ou SMS) pour prévenir les contribuables à l’approche des échéances.
+
+Interconnexion avec d'autres systèmes internes de l’État (Trésor, Douanes, etc.) pour une meilleure coordination inter-institutionnelle.
+
+Implémentation d’un tableau de bord avancé pour le Super Admin, avec des KPIs, des filtres dynamiques et des exports personnalisés.
+
+Accès mobile plus poussé : déploiement d’une version mobile plus ergonomique pour les contribuables, avec possibilité de paiement en ligne via mobile banking ou carte bancaire.
+
+Ajout d’un système de support (chat ou ticket) pour accompagner les utilisateurs dans leurs démarches.
+
+Ces perspectives permettront à la DGI de consolider son rôle dans la modernisation numérique de l’administration fiscale nationale.
+
+
+
+
+Conclusion
+Le développement de l’application web de gestion fiscale pour la Direction Générale des Impôts (DGI) constitue une réponse concrète aux besoins croissants de modernisation, de transparence et de performance dans la gestion des obligations fiscales. Ce projet a permis de concevoir et de mettre en œuvre un système d’information structuré, ergonomique et sécurisé, reposant sur une architecture moderne (Java Spring Boot pour le backend, React pour le frontend) et répondant à une logique de séparation des rôles : Super Administrateur, Administrateur et Contribuable.
+
+Tout au long de ce travail, une démarche méthodique et agile a été adoptée, en partant de l’analyse des besoins de l’institution jusqu’à la livraison progressive de modules fonctionnels testés et documentés. Le recours aux outils professionnels tels que VSCode, Postman, PostgreSQL, Spring Initializr, GitHub et Figma, a permis de garantir un développement structuré et une bonne traçabilité des versions.
+
+Le projet a également permis de mettre en lumière les défis rencontrés dans le cadre d’un projet informatique réel, notamment la gestion des dépendances, l’intégration frontend/backend, la structure modulaire du backend, et l’organisation des sprints de développement. Ces obstacles ont été surmontés grâce à une veille technologique continue, une autoformation soutenue et un esprit d’analyse critique.
+
+Sur le plan personnel, ce projet fut une expérience enrichissante, consolidant mes acquis académiques par une application concrète en environnement professionnel. Il m’a permis de développer des compétences techniques avancées en programmation, en modélisation UML, en base de données, mais aussi des aptitudes transversales telles que la planification, la collaboration, la documentation et la rigueur professionnelle.
+
+Enfin, ce système présente un potentiel évolutif important. Il pourrait intégrer à l’avenir des fonctionnalités plus poussées telles que la signature électronique, les notifications automatiques, un module d’intelligence artificielle pour la détection d’anomalies fiscales, ou encore une application mobile permettant une interaction plus fluide entre la DGI et les contribuables.
+
+Ainsi, ce travail ne constitue pas une finalité, mais bien une base solide pour l’amélioration continue des services fiscaux à travers les technologies numériques.
+
+
+
+
+Bibliographie
+Livres et ouvrages
+SOMMERVILLE, Ian. Software Engineering. 10ᵉ édition. Pearson Education, 2016.
+
+PRESSMAN, Roger S. Software Engineering: A Practitioner’s Approach. McGraw-Hill Education, 2014.
+
+FOWLER, Martin. Patterns of Enterprise Application Architecture. Addison-Wesley, 2003.
+
+Normes, guides et documentation
+OpenAI. ChatGPT Technical Documentation. OpenAI, 2023.
+
+Spring Boot. Spring Boot Documentation [en ligne]. Disponible sur : https://docs.spring.io/spring-boot/docs/current/reference/html/
+
+PostgreSQL. Official Documentation. PostgreSQL Global Development Group, 2024.
+
+React. React Official Documentation [en ligne]. Disponible sur : https://reactjs.org/docs/getting-started.html
+
+Material UI. MUI Official Docs [en ligne]. Disponible sur : https://mui.com/material-ui/getting-started/overview/
+
+Articles et sites web
+Direction Générale des Impôts. Présentation de la mission et des services [en ligne]. Disponible sur : https://www.impots.mg
+
+OpenClassrooms. Créez des applications web avec React et Spring Boot [cours en ligne].
+
+MDN Web Docs. JavaScript & Web APIs. Disponible sur : https://developer.mozilla.org
+
+Stack Overflow. Forum communautaire pour développeurs. https://stackoverflow.com
+
+
+
+
+
+Annexes
+Annexe 1 : Cahier des charges
+Titre du projet :
+Développement d’une application web de gestion fiscale pour la Direction Générale des Impôts (DGI)
+
+Objectifs :
+
+Permettre à l’administration fiscale (admin) de gérer les contribuables et d’automatiser le calcul des impôts.
+
+Permettre aux contribuables de consulter, simuler et suivre leurs obligations fiscales.
+
+Assurer une supervision efficace via un profil Super Administrateur.
+
+Fonctionnalités principales :
+
+Gestion des comptes utilisateur (admin, contribuable, super admin)
+
+Authentification et autorisation
+
+Gestion des déclarations fiscales
+
+Calcul automatique des impôts
+
+Tableaux de bord personnalisés
+
+Notifications et relances
+
+Statistiques fiscales
+
+Contraintes :
+
+L’application doit être développée avec Java 17 / Spring Boot pour le backend, React / React Native pour le frontend.
+
+Base de données PostgreSQL.
+
+Respect de l’architecture MVC.
+
+Déploiement sur un environnement cloud ou local.
+
+Livrables attendus :
+
+Code source du projet
+
+Base de données PostgreSQL avec données de test
+
+Documentation technique et utilisateur
+
+Rapport de test
+
+Mémoire de licence
+
+Annexe 2 : Planification Gantt (Agile)
+Sprint	Durée estimée	Tâches principales
+Sprint 1	7 jours	Analyse des besoins + cahier des charges
+Sprint 2	10 jours	Setup des environnements + base de données
+Sprint 3	12 jours	Backend : authentification + gestion utilisateurs
+Sprint 4	14 jours	Frontend admin : tableau de bord + UI de gestion
+Sprint 5	12 jours	Backend : calcul d’impôt + modules fiscaux
+Sprint 6	10 jours	Frontend contribuable : espace personnel
+Sprint 7	7 jours	Rapport de test + documentation + déploiement
+
+Annexe 3 : Diagrammes UML
+Diagramme de cas d’utilisation (Use Case)
+→ Décrit les interactions entre les utilisateurs (admin, contribuable, super admin) et les modules du système.
+
+Diagramme de classes
+→ Modélise les entités du domaine : Utilisateur, Déclaration, Impôt, etc.
+
+Diagramme de séquence
+→ Exemple : authentification + déclaration fiscale + calcul automatique
+
+(Les diagrammes seront intégrés sous forme d’image dans la version Word)
+
+Annexe 4 : Captures d’écran de l’application
+Page de connexion (admin/contribuable)
+
+Tableau de bord de l’admin
+
+Formulaire de déclaration fiscale
+
+Espace personnel du contribuable
+
+Interface de gestion des impôts
+
+Graphiques statistiques
+
+Annexe 5 : Rapport de test fonctionnel
+Fonctionnalité testée	Résultat attendu	Résultat obtenu	Statut
+Connexion utilisateur	Redirection vers tableau de bord	Conforme	✅ Passé
+Ajout de contribuable	Enregistrement en base	Conforme	✅ Passé
+Calcul automatique d’impôt	Affichage du montant calculé	Conforme	✅ Passé
+Visualisation des statistiques	Graphiques générés	Conforme	✅ Passé
+Simulation par contribuable	Résultat estimé affiché	Conforme	✅ Passé
+Accès non autorisé	Message d’erreur affiché	Conforme	✅ Passé

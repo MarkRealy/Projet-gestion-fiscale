@@ -1,0 +1,235 @@
+Contenu du Livre de Mémoire de Licence
+Ce contenu est basé sur le modèle "MémoireITU-v3r3.docx", sur le cahier des charges que nous venons de générer, et sur les images d'estimation. Vous devrez adapter et remplir les sections avec vos informations personnelles et les détails spécifiques de votre expérience.
+
+[Page de Garde]
+
+[Logo de l'IT University]
+[Titre du Mémoire] : Développement d'une Application Web de Gestion Fiscale pour la Direction Générale des Impôts
+[Mémoire présenté en vue de l’obtention du grade de] Licence en Informatique option Développement
+[Par] : [Votre Nom Complet]
+[Année Universitaire] : [Votre Année Universitaire]
+[Jury] :
+Dr [Nom Prénom], président
+M. [Nom Prénom], examinateur
+M. [Nom Prénom], encadreur professionnel / tuteur entreprise
+© [Votre Nom], [Année de soutenance]
+Table des Matières
+
+Liste des tableaux (à générer une fois le mémoire rédigé)
+Liste des figures (à générer une fois le mémoire rédigé)
+Glossaire (à compléter avec les termes techniques spécifiques au projet)
+Avant-propos
+Remerciements
+Introduction
+Présentation du projet
+1.1. Contexte et Objectifs du projet
+1.2. Périmètre et Planning de réalisation
+1.3. Technologies utilisées
+Réalisation de l’application
+2.1. Analyse et conception
+2.2. Développement par fonctionnalité ou module (Approche Agile)
+2.3. Gestion des utilisateurs (Détails spécifiques)
+Tests et Statistiques (Adaptation du titre original)
+3.1. Stratégie de Tests
+3.2. Exemples de Résultats de Tests
+3.3. Statistiques relatives au développement (Optionnel)
+Problèmes rencontrés et solutions
+Évaluation du projet et connaissances acquises
+5.1. Bilan pour l'Administration d'accueil (DGI)
+5.2. Bilan personnel
+5.3. Extensions et évolutions potentielles de l’application
+Conclusion
+Bibliographie
+Annexe (si applicable)
+Glossaire
+
+(À remplir avec les termes techniques et métier spécifiques au projet, par ordre alphabétique. Exemples : API REST, CRUD, DTO, JPA, Maven, NIF, ORM, Sprint, Taxe, Contribuable, Assessment, etc.)
+
+Avant-propos
+
+Le présent mémoire rend compte du travail effectué dans le cadre de mon stage de fin d'études de Licence en Informatique option Développement à l'IT University. Ce stage s'est déroulé au sein [Nom exact de l'institution/entreprise d'accueil - DGI ou autre service] durant [Durée] mois, du [Date de début du stage] au [Date de fin du stage]. Il a été l'opportunité de participer au développement d'une application concrète et de mettre en pratique les connaissances théoriques et pratiques acquises durant ma formation.
+
+(Présenter brièvement l'IT University et l'Institution/Entreprise d'accueil en suivant la structure du modèle et en respectant la longueur recommandée - maximum une page pour l'institution d'accueil).
+
+Remerciements
+
+(Rédiger vos remerciements personnels. Pensez à remercier les enseignants de l'ITU, votre encadreur professionnel/tuteur entreprise, les personnes de la DGI qui vous ont aidé, les membres de votre jury, et éventuellement d'autres personnes importantes pour vous.)
+
+Introduction
+
+Dans un contexte de modernisation croissante des administrations publiques, la gestion des processus fiscaux représente un enjeu majeur pour l'efficacité et la transparence. Actuellement, la Direction Générale des Impôts (DGI) fait face à des défis liés à la gestion manuelle ou semi-automatisée des déclarations, des calculs et du suivi des contribuables, ce qui peut impacter la fiabilité des données et la célérité des traitements. Mon travail de stage s'est inscrit dans ce contexte, portant sur le thème du Développement d'une Application Web de Gestion Fiscale.
+
+Ce projet vise à transformer numériquement la gestion fiscale en offrant une plateforme centralisée et automatisée. Les inconvénients de l'existant (risques d'erreurs, manque de visibilité, lourdeur des procédures) ont motivé le développement de cette solution.
+
+Durant ce stage, j'ai participé activement à la réalisation de différentes composantes de cette application. Les résultats essentiels de mon travail incluent :
+
+La participation à l'analyse détaillée des besoins et à la conception technique et fonctionnelle.
+Le développement de modules Back-end robustes (APIs REST, logique métier, persistance des données) pour la gestion de différentes entités clés du système fiscal (Utilisateurs, Contribuables, Types d'Impôts, Périodes Fiscales, Statuts de Calcul, etc.).
+La mise en place de validations métier complexes (ex: non-chevauchement des périodes fiscales) et la gestion des erreurs associées.
+Le développement d'interfaces Front-end réactives pour l'interaction avec ces modules.
+La mise en œuvre d'aspects de sécurité (authentification basique si abordée durant le stage).
+La participation aux phases de tests unitaires et d'intégration.
+Ce mémoire est structuré comme suit : La première partie présentera le projet dans son ensemble (contexte, objectifs, périmètre, planning, technologies). La deuxième partie détaillera la réalisation de l'application, en abordant l'analyse/conception et le développement des principaux modules. La troisième partie discutera des tests et des aspects statistiques potentiels. Les problèmes rencontrés et les solutions apportées feront l'objet de la quatrième partie. Enfin, la cinquième partie présentera l'évaluation du projet et les connaissances acquises, avant une conclusion générale et une ouverture sur les perspectives.
+
+1. Présentation du projet
+
+1.1. Contexte et Objectifs du projet
+
+(Reprendre et reformuler les sections 1 et 2 du Cahier des Charges. Décrire le contexte actuel de la gestion fiscale à la DGI et les problèmes qu'elle rencontre, puis présenter les objectifs clairs de l'application web à développer, en insistant sur les bénéfices attendus pour les contribuables et l'administration.)
+
+1.2. Périmètre et Planning de réalisation
+
+Le projet s'inscrit dans une démarche agile avec un périmètre défini pour une durée de développement estimée à 78.25 jours ouvrés. Ce périmètre couvre le développement des fonctionnalités clés réparties sur 7 sprints (Sprint 0 à Sprint 6).
+
+(Reprendre les informations de la section 5 du Cahier des Charges. Présenter le périmètre fonctionnel global. Décrire brièvement l'objectif et le contenu principal de chaque sprint (Sprint 0 à Sprint 6) tel que détaillé dans le cahier des charges. Mentionner la durée totale estimée du développement (78.25 jours). Inclure potentiellement une version simplifiée d'un diagramme de Gantt (comme celui de l'exemple ) basé sur la durée des sprints, si vous souhaitez le créer comme figure.)
+
+1.3. Technologies utilisées
+
+(Reprendre les informations de la section 4 du Cahier des Charges. Lister et décrire brièvement les principales technologies utilisées (Java, Spring Boot, React, PostgreSQL, etc.). Suivant la recommandation du modèle de mémoire, vous pourriez faire une très courte recherche documentaire sur une technologie clé (ex: Spring Boot ou React) et présenter pourquoi elle a été choisie pour ce projet par rapport à d'autres alternatives, en résumant les avantages pour ce contexte spécifique. N'oubliez pas de rédiger avec vos propres mots et de citer vos sources si vous faites de la recherche documentaire.)
+
+2. Réalisation de l’application
+
+2.1. Analyse et conception
+
+La phase d'analyse et de conception (couverte principalement par le Sprint 0 ) a été cruciale pour jeter les bases du projet. Elle a impliqué une analyse approfondie des processus fiscaux existants et des besoins des utilisateurs de la DGI.
+
+(Décrire ce qui a été fait durant cette phase. Mentionner l'analyse de l'existant (processus manuels, systèmes existants si connus). Décrire la conception de l'application : l'élaboration de l'architecture technique (sélection des frameworks, structuration du code - ex: en couches Controller/Service/Repository), la conception détaillée du modèle de données (les principales entités et leurs relations - Utilisateur, Rôle, Contribuable, TaxType, TaxPeriod, Assessment, Payment, etc.). Vous pouvez lister le nombre de tables créées, le nombre de classes principales par module si vous avez ces chiffres, suivant la suggestion du modèle.)
+
+
+2.2. Développement par fonctionnalité ou module (Approche Agile)
+
+Le développement a été mené en suivant l'approche agile, en implémentant les fonctionnalités module par module au fil des sprints. Cette section décrit le travail de réalisation.
+
+(Décrire ici le développement des différents modules sur lesquels vous avez travaillé, en regroupant potentiellement par grand thème ou en suivant l'ordre des sprints. Pour chaque module ou fonctionnalité clé où vous avez participé :)
+
+(Nom du Module/Fonctionnalité - Ex: Module de gestion des Périodes Fiscales)
+(Brève description de son rôle dans le système)
+(Fonctionnalités implémentées (ex: CRUD, validations spécifiques comme le non-chevauchement))
+(Approche technique utilisée (ex: développement de l'API REST en Spring Boot, interfaces Front-end en React))
+(Mentionner les technologies spécifiques utilisées pour ce module si pertinent)
+(Vous pouvez inclure un dessin simple de l'écran  pour illustrer si vous le souhaitez, ou une capture d'écran du résultat Front-end. Évitez de copier-coller des extraits de code source longs, comme le suggère le modèle. Parlez plutôt de comment vous avez implémenté, pas seulement du code.)
+(Parcourir ainsi les principaux modules des Sprints 1 à 5 sur lesquels vous avez travaillé (Gestion des Rôles, Utilisateurs, Contribuables, TaxType, TaxPeriod, CalcStatus, etc.), en détaillant votre contribution à la réalisation.)
+
+2.3. Gestion des utilisateurs
+
+(Cette section est explicitement mentionnée dans le modèle de mémoire. Reprendre les points abordés pour le module de gestion des utilisateurs dans le cahier des charges et la section 2.2 ci-dessus, mais en les détaillant spécifiquement ici. Décrire les fonctionnalités clés (création, lecture, mise à jour, suppression, gestion des rôles). Expliquer pourquoi ce module est fondamental pour l'application (sécurité, administration des accès). Décrire un scénario d'utilisation clé (ex: "Processus de création d'un nouvel agent fiscal par un Superadmin"). Inclure potentiellement un schéma simple ou une capture d'écran de l'interface de gestion des utilisateurs si vous en avez développé une.)
+
+
+3. Tests et Statistiques
+
+3.1. Stratégie de Tests
+
+La qualité de l'application a été assurée par différentes phases de tests tout au long du développement (principalement lors des sprints 1 à 5 pour les tests unitaires/d'intégration et Sprint 6 pour les UAT ).
+
+(Décrire la stratégie de test adoptée. Mentionner les types de tests effectués :)
+
+(Tests Unitaires : effectués par les développeurs sur des composants isolés (méthodes de service, classes utilitaires).)
+(Tests d'Intégration : vérification de l'interaction entre les différents composants (Service appelant Repository, Controller appelant Service). C'est ce que nous avons fait avec Postman pour les API REST.)
+(Tests Fonctionnels : validation que les fonctionnalités correspondent aux spécifications du cahier des charges. Utilisation d'outils comme Postman pour tester les endpoints API. Mentionner l'utilisation de Postman.)
+(Tests d'Acceptation Utilisateur (UAT) : réalisés en fin de projet par les utilisateurs métier pour valider l'adéquation de l'application avec leurs besoins réels (Sprint 6).)
+3.2. Exemples de Résultats de Tests
+
+(Donner des exemples concrets des tests que vous avez effectués et de leurs résultats, en vous basant sur les tests que nous avons menés ensemble. Ne reproduisez pas tous les tests, sélectionnez les plus représentatifs qui montrent que les fonctionnalités de base et les validations métier complexes fonctionnent.)
+
+(Exemple 1 : Test de création d'une Période Fiscale avec succès - montrer la requête POST et la réponse 201 Created.)
+(Exemple 2 : Test de validation de non-chevauchement d'une Période Fiscale - montrer la requête POST/PUT qui cause le chevauchement et la réponse 409 Conflict avec le message d'erreur.)
+(Exemple 3 : Test de recherche d'un Statut de Calcul par description (insensible à la casse) - montrer la requête GET avec différentes casses et la réponse 200 OK.)
+(Exemple 4 : Test de gestion d'erreur pour un paramètre de requête @RequestParam vide ou invalide (ex: ?year=abc ou ?startDate=) - montrer la requête et la réponse 400 Bad Request gérée par votre GlobalExceptionHandler.)
+(Vous pouvez inclure des captures d'écran de Postman ou des extraits des requêtes/réponses en texte pour illustrer.)
+
+3.3. Statistiques relatives au développement (Optionnel)
+
+(Cette section du modèle  peut être utilisée pour présenter des statistiques liées au développement si vous en avez, ou des données générales pertinentes. Le modèle montre un exemple  d'un tableau de classement de langages, mais vous devriez adapter. Vous pourriez mentionner, par exemple :)
+
+
+(Nombre total de User Stories implémentées dans le périmètre.)
+(Nombre de classes de code développées (approximatif).)
+(Nombre d'endpoints d'API REST créés.)
+(Si vous avez des données d'utilisation basiques pendant les tests, bien que ce soit moins probable.)
+(Éviter de reproduire des statistiques qui ne sont pas liées à votre travail ou au projet.)
+4. Problèmes rencontrés et solutions
+
+Au cours du développement, j'ai été confronté à divers défis techniques et méthodologiques. Cette section présente les problèmes les plus significatifs rencontrés et les solutions que j'ai pu apporter ou auxquelles j'ai participé.
+
+(Décrire 2 à 3 problèmes "intéressants"  que vous avez rencontrés durant le stage et le développement de ce projet. Évitez de parler de vos propres lacunes, concentrez-vous sur les problèmes liés au projet lui-même.)
+
+
+(Problème 1 : Ex: La complexité de la validation des Périodes Fiscales (non-chevauchement, unicité, validation de l'année).)
+(Décrire le problème rencontré : comment les règles de chevauchement sont définies, pourquoi c'est compliqué à implémenter correctement au service et à tester.)
+(Solution apportée : Décrire la logique mise en place dans le service (validateOverlap, validateDateOrder, validateYearMatch), l'utilisation des requêtes JPQL ou des méthodes de repository spécifiques, la gestion des exceptions dans le GlobalExceptionHandler.)
+(Problème 2 : Ex: La gestion correcte des erreurs de validation et de liaison des paramètres de requête ou variables de chemin dans Spring Boot API REST (obtention de 500 au lieu de 400).)
+(Décrire le problème : Les erreurs de format de date, les paramètres vides/blancs ne retournaient pas le bon statut HTTP (500 au lieu de 400).)
+(Solution apportée : Expliquer la nécessité d'ajouter des gestionnaires d'exceptions spécifiques (MethodArgumentTypeMismatchException, MissingServletRequestParameterException, etc.) dans le GlobalExceptionHandler et l'importance de l'ordre des handlers et de l'utilisation de .value() pour les statuts DTO.)
+(Problème 3 : Ex: La mise en place de la logique de mise à jour partielle des entités (avec MapStruct et les Optional pour les booléens comme dans UserUpdateDTO).)
+(Décrire le problème : Comment gérer les champs qui ne sont pas présents dans le DTO de mise à jour pour qu'ils ne soient pas écrasés en null en base.)
+(Solution apportée : Expliquer l'utilisation d'MapStruct avec la stratégie d'ignorance des nulls ou l'utilisation des Optional<Boolean> dans les DTOs de mise à jour pour distinguer l'absence de valeur (ignorer) d'une valeur explicite (mettre à jour à true/false).)
+(Pour chaque problème, présentez clairement la difficulté technique ou logique et expliquez les choix d'implémentation ou de configuration que vous avez faits pour le résoudre.)
+
+5. Évaluation du projet et connaissances acquises
+
+5.1. Bilan pour l'Administration d'accueil (DGI)
+
+Le projet de développement de cette application de gestion fiscale, tel que défini dans le périmètre des 78.25 jours, apporte une valeur significative à la Direction Générale des Impôts.
+
+(Décrire les apports concrets du projet pour la DGI. Reprendre les objectifs du projet (section 1.1) et expliquer comment les fonctionnalités implémentées permettent d'atteindre ces objectifs. Insister sur :)
+
+(L'amélioration de l'efficacité opérationnelle et la réduction potentielle des erreurs.)
+(La centralisation des données et la meilleure visibilité.)
+(La facilitation des processus pour les agents et les contribuables.)
+(La fiabilisation des calculs fiscaux grâce à la configuration des règles.)
+(La base solide mise en place pour les évolutions futures (gestion des utilisateurs, paramétrage fiscal, etc.).)
+(Suivre la recommandation du modèle de mémoire  et discuter de ce bilan avec votre encadreur en entreprise pour vous assurer qu'il correspond à leur perception.)
+5.2. Bilan personnel
+
+Ce stage et ma participation au développement de cette application ont constitué une expérience extrêmement enrichissante pour ma formation et mon développement professionnel en tant que développeur.
+
+(Décrire votre bilan personnel. Qu'avez-vous appris ? Qu'avez-vous mis en pratique ?)
+
+(Mise en pratique des connaissances : Application concrète des concepts de programmation orientée objet (Java), développement web (Spring Boot, React), bases de données (PostgreSQL, JPA/Hibernate), APIs REST, gestion des exceptions, tests unitaires/intégration.)
+(Apprentissages Techniques : Maîtrise approfondie des frameworks Spring Boot et React, utilisation de MapStruct pour le mapping DTO/Entité, mise en place de la sécurité (si abordée), travail avec les dates et heures en Java, JPA Auditing (si utilisé), gestion des dépendances avec Maven.)
+(Apprentissages Méthodologiques : Travail en équipe dans un contexte potentiellement agile (gestion par sprints, User Stories), utilisation d'outils de gestion de version (Git), importance des tests, cycle de vie du développement logiciel.)
+(Apprentissages Métier : Compréhension des processus de base de la gestion fiscale (déclaration, calcul, avis, paiement), sensibilisation aux enjeux de l'administration et de la conformité.)
+(Développement Personnel : Résolution de problèmes complexes, autonomie dans le travail, communication au sein d'une équipe, rigueur dans le développement.)
+(Éviter d'insister excessivement sur vos lacunes initiales. Mettez en avant ce que vous avez appris et surmonté.)
+5.3. Extensions et évolutions potentielles de l’application
+
+Le périmètre de 78.25 jours a permis de construire un socle solide et d'implémenter les fonctionnalités les plus critiques. Cependant, de nombreuses pistes d'évolutions pourraient être envisagées pour enrichir l'application.
+
+(Décrire des idées pour étendre l'application dans le futur. Quelques exemples :)
+
+(Gestion avancée des utilisateurs : Auto-inscription des contribuables, gestion des permissions plus granulaires (basée sur des fonctionnalités spécifiques plutôt que juste les rôles), journal d'audit détaillé consultable par les superadmins.)
+(Intégration : Connexion avec des systèmes de paiement en ligne, échange de données avec d'autres systèmes de l'administration.)
+(Fonctionnalités Contribuable : Simulation de calcul d'impôt, messagerie sécurisée avec l'administration, historique des contrôles fiscaux.)
+(Fonctionnalités Admin : Gestion des remboursements, gestion des contentieux, outils d'analyse de données avancées, intégration avec des outils de Business Intelligence, gestion des relances automatiques pour les paiements en retard.)
+(Paramétrage avancé : Moteur de règles fiscales plus sophistiqué, gestion des formulaires de déclaration dynamiques.)
+(Améliorations techniques : Mise en place d'une architecture de microservices si pertinent, amélioration de la performance pour de très gros volumes de données, déploiement automatisé (CI/CD).)
+Conclusion
+
+En conclusion, mon stage au sein de [Nom de l'institution d'accueil] m'a offert l'opportunité unique de contribuer au développement d'un projet d'application de Gestion Fiscale d'une grande importance pour la Direction Générale des Impôts. Le travail effectué sur un périmètre de 78.25 jours a permis de construire un socle fonctionnel et technique robuste, abordant des aspects clés tels que la gestion sécurisée des utilisateurs, le paramétrage flexible des règles fiscales, et le début des processus de déclaration et de calcul.
+
+Ce projet a confirmé et renforcé mes compétences en développement d'applications web avec les technologies Java/Spring Boot et React. J'ai particulièrement apprécié les défis liés à l'implémentation de la logique métier fiscale complexe et la mise en place d'une gestion rigoureuse des données et des erreurs. L'approche agile a été formatrice pour comprendre le cycle de vie d'un projet logiciel en équipe.
+
+Les avantages et satisfactions pour l'administration d'accueil résident dans la mise en place d'une solution moderne qui promet d'améliorer significativement l'efficacité, la transparence et la fiabilité des opérations fiscales par rapport à l'existant.
+
+Comme perspectives d'évolution, les pistes sont nombreuses, allant de l'enrichissement des fonctionnalités pour les contribuables et les administrateurs à l'intégration avec d'autres systèmes et l'optimisation continue de la performance et de la sécurité pour faire face à un volume de données croissant.
+
+Ce projet représente un pas important vers la numérisation des services fiscaux et constitue une réalisation dont je suis fier, marquant une étape décisive dans mon parcours pour l'obtention de ma Licence en Informatique option Développement.
+
+Bibliographie
+
+(Cette section doit lister toutes les références documentaires que vous avez consultées pour la partie "Technologies utilisées" et pour comprendre le domaine métier ou d'autres aspects techniques. Suivez scrupuleusement les formats spécifiés dans le modèle de mémoire.)
+
+(Exemples de formats à suivre :)
+Livre : NOM, Prénom., Titre du livre, Ville : Éditeur, Année. Nombre de pages. 
+Référence Web : Nom A., Titre de l'article/page [en ligne]. Disponible sur : [https://www.merriam-webster.com/dictionary/complete](https://www.merriam-webster.com/dictionary/complete) (consultée le JJ-MM-AAAA). 
+Thèse/Mémoire : NOM C. Titre du mémoire ou de la thèse. Type de thèse/mémoire. Ville : Université/École, Année. 
+(Assurez-vous d'avoir suffisamment de références pour montrer que vous avez fait un travail de recherche documentaire.)
+Annexe
+
+(Utilisez cette section pour inclure des éléments techniques qui sont pertinents mais qui alourdiraient le corps principal du mémoire s'ils étaient inclus. Cela peut inclure :)
+
+(Schéma détaillé du modèle de données (diagramme Entité-Relation).)
+(Extraits courts et représentatifs de code si vraiment nécessaire, mais le modèle déconseille le copier-coller de code long dans le corps principal.)
+(Manuel utilisateur succinct des fonctionnalités que vous avez développées (ou des extraits).)
+(Rapports de tests détaillés (si non synthétisés dans la section 3).)
+(Toute autre documentation technique pertinente.)

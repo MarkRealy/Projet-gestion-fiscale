@@ -1,0 +1,11 @@
+[ERROR] /D:/Mark/Documents/Projet gestion fiscale/gestion-fiscale/src/main/java/com/dgi/gestionfiscale/mapper/UserMapper.java:[52,10] Can't map property "Optional<Boolean> enabled" to "boolean enabled". Consider to declare/implement a mapping method: "boolean map(Optional<Boolean> value)".
+[ERROR] /D:/Mark/Documents/Projet gestion fiscale/gestion-fiscale/src/main/java/com/dgi/gestionfiscale/mapper/UserMapper.java:[52,10] Can't map property "Optional<Boolean> accountExpired" to "boolean accountExpired". Consider to declare/implement a mapping method: "boolean map(Optional<Boolean> value)".
+[ERROR] /D:/Mark/Documents/Projet gestion fiscale/gestion-fiscale/src/main/java/com/dgi/gestionfiscale/mapper/UserMapper.java:[52,10] Can't map property "Optional<Boolean> accountLocked" to "boolean accountLocked". Consider to declare/implement a mapping method: "boolean map(Optional<Boolean> value)".
+[ERROR] /D:/Mark/Documents/Projet gestion fiscale/gestion-fiscale/src/main/java/com/dgi/gestionfiscale/mapper/UserMapper.java:[52,10] Can't map property "Optional<Boolean> credentialsExpired" to "boolean credentialsExpired". Consider to declare/implement a mapping method: "boolean map(Optional<Boolean> value)".
+
+
+
+
+J'ai développé une application de gestion fiscale concernant le paramétrage de taxe et la simulation de calcul d'impôt. Je l'ai presque fini mais il me reste quelques finitions à terminer et à améliorer au niveau de la sécurité (accès à différentes fonctionnalités selon le rôle de l'utilisateur "superadmin, admin, contribuable") et aussi pour le frontend. Mon backend est terminé à environ 95% mais mon frontend est encore à 0%. Peux-tu m'aider à résoudre ces problèmes afin de mettre en place un frontend pour mon application pour qu'il soit user friendly et aussi résoudre le problème d'accès aux fonctionnalités spécifiques et ainsi finaliser mon application pour qu'il soit utilisable? Voici le lien github du projet pour t'aider : https://github.com/MarkRealy/Projet-gestion-fiscale.git
+
+Utilise 

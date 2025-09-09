@@ -1,0 +1,174 @@
+Conception et Développement d'un Système Numérique de Gestion Fiscale Intégrée
+
+1. Technologies Utilisées
+
+Backend : Java 17, Spring Boot 3.4.3
+
+Frontend Web : React
+
+Base de Données : PostgreSQL 17
+
+Développement Mobile : React Native
+
+Outils de Développement : VSCode, Postman
+
+Initialisation du projet : Spring Initialzr
+
+2. Rôles et Fonctionnalités (une table pour chaque rôle, et pas d'inscription)
+
+2.1 Super Administrateur
+
+Supervise, vérifie et valide les modifications faites par les administrateurs.
+
+Un seul super_admin dans le système.
+
+Page de connexion dédiée.
+
+Accès à une page d'accueil avec 3 options :
+
+Superviser : Voir les tâches en cours d'exécution.
+
+Vérifier : Examiner les tâches terminées.
+
+Valider : Approuver les modifications pour leur mise en application.
+
+Possibilité de regrouper ces options sous forme de tableau de bord.
+
+Bouton de déconnexion.
+
+2.2 Administrateur
+
+Réalise les modifications et tâches nécessaires.
+
+Page de connexion dédiée.
+
+Accès à une page d'accueil avec 4 fonctionnalités principales :
+
+2.2.1 Gestion des Contribuables
+
+Voir la liste de tous les contribuables avec options de tri et recherche :
+
+Tri par statut de paiement (payé, non payé)
+
+Tri par NIF, date d'inscription, montant de l'impôt
+
+Fonctions API :
+
+Contribuable[] getAllContribuables();
+Impot_contribuable[] getAllImpotContribuables();
+Impot_contribuable[] getImpotContribuablesPaye();
+Impot_contribuable[] getImpotContribuablesNonPaye();
+Contribuable getContribuableParNif(String nif);
+Contribuable[] getContribuableParDate(String date);
+
+2.2.2 Paramétrage des Impôts
+
+Formulaire de modification d'impôt :
+
+Sélection du type d'impôt (liste déroulante)
+
+Saisie de la nouvelle valeur
+
+Sélection de la date de modification
+
+Règles fiscales appliquées :
+
+Calculs arithmétiques et logiques
+
+Historisation des valeurs dans impot_modification
+
+API associées :
+
+void ajouterModificationImpot(TypeImpot type, double valeur, Date dateModification);
+
+2.2.3 Calcul des Impôts
+
+Formulaire avec :
+
+NIF, date, type d'impôt, chiffre d'affaires, dépenses
+
+Après validation :
+
+Affichage du montant à payer et date limite de paiement
+
+API associées :
+
+TypeImpot[] getTypeImpotAssujeti(String nif, Date date);
+double getPourcentageUtilise(TypeImpot type, Date dateSortie);
+Date getDateFinPaiement(Date dateDebut, int delaiPaiement);
+double calculerImpot(TypeImpot type, double chiffreAffaire, double depenses, Date date);
+
+Bouton de déconnexion.
+
+2.3 Contribuable
+
+Accès restreint à ses propres données fiscales.
+
+Page de connexion dédiée.
+
+Accès à une page d'accueil avec 3 fonctionnalités principales :
+
+2.3.1 Consultation des Impôts
+
+Voir la liste de ses impôts avec options de tri :
+
+Statut (payé, non payé)
+
+Tri par date ou montant
+
+API associées :
+
+Impot_contribuable[] getImpotContribuable(String nif);
+Impot_contribuable[] getImpotContribuableParDate(String nif, Date date);
+Impot_contribuable[] getImpotContribuablePaye(String nif);
+Impot_contribuable[] getImpotContribuableNonPaye(String nif);
+
+2.3.2 Simulation et Calcul d'Impôts
+
+Formulaire pour estimer l'impôt à payer.
+
+Affichage du montant à payer après validation.
+
+API associées :
+
+double calculerImpotContribuable(String nif, double chiffreAffaire, double depenses, Date date);
+
+2.3.3 Paiement en ligne (optionnel)
+
+Intégration d'une API de paiement.
+
+Stockage des transactions en base de données.
+
+Bouton de déconnexion.
+
+3. Modélisation de la Base de Données
+
+3.1 Tables Principales
+
+contribuable (nif, nom, adresse, date_inscription)
+
+impot_contribuable (id, nif, type_impot, montant, date, statut_paiement)
+
+impot_modification (id, type_impot, nouvelle_valeur, date_modification)
+
+utilisateur (id, login, mot_de_passe, role)
+
+4. Déploiement
+
+Serveur backend : Spring Boot
+
+Base de données : PostgreSQL 17
+
+Frontend web et mobile : React & React Native
+
+
+5. Évolutions Futures
+
+Automatisation des calculs fiscaux.
+
+Ajout d'une intelligence artificielle pour l'analyse prédictive.
+
+Intégration avec des systèmes de paiement en ligne.
+
+Gestion des déclarations fiscales et des contrôles automatisés.
+

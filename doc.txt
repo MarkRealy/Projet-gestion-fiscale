@@ -1,0 +1,154 @@
+J'ai un projet concernant l'impot. Je vais expliquer ce projet par partie et étape par étape le mieux possible avec le plus de détails possible. 
+Les technologies utilisées pour le développement web sont : Java 17, Spring Boot 3.4.3, React, et PostgreSQL 17. Pour le développement mobile,  je souhaite utiliser React Native ainsi que les technologies utilisées pour le développement web afin de faciliter le projet. Comme outils de développement, j'utilise VSCode et Postman pour les tests. J'initialise le projet avec Spring Initialzr.
+Tout d'abord, le projet a 3 côtés : super_admin, admin, et contribuable. Il n'y a pas d'inscription mais chaque utilisateurs sont déjà inscrits dans la base de données, c'est-à-dire qu'il faut créer des données de test dans la base. 
+_ Le côté super_admin supervise, vérifie, et valide les modifications faites par le côté admin. Les fonctionnalités principales du côté super_admin  sont donc ces 3 rôles cités précédement. 
+Lors du choix de super_admin au tout début, cela amène vers une page de Login pour pouvoir se connecter en tant que super_admin. À noter qu'il n'existe  qu'un seul super_admin. Après avoir entrer le login et le mot de passe nécessaires, on est ensuite redirigé vers une page d'accueil. Au niveau de la page d'accueil, 3 options sont présentes : 
+    _ Superviser : pour voir les tâches en cours d'exécution.
+    _ Vérifier : pour voir les tâches finies afin de vérifier si les travails réalisés ont été correctement faits.
+    _ Valider : pour valider les modifications et travails faits par les admins afin qu'ils soients mise en place et prennent effets.
+Les 3 options citées en haut peuvent être 3 pages différentes ou sous-forme de tableau de bord pour faciliter la tâche et avoir une vue d'ensemble plus clair.
+Ajouter aussi un bouton de logout.
+
+_ Le côté admin réalise les tâches, travails, et modifications nécessaires au bon fonctionnement du projet.
+Lors du choix de admin au tout début, cela amène vers une page de Login pour pouvoir se connecter en tant que admin. Il peut y avoir plusieurs admins. Après avoir entrer le login et le mot de passe nécessaires, on est ensuite redirigé vers une page d'accueil. Au niveau de la page d'accueil, 4 choix de navigation peuvent être choisis : 
+    _ Page pour voir liste tous les contribuables avec :
+        _ triage/recherche par contribuables qui ont payés, n'ont pas encore payés
+        _ triage/recherche des contribuables (par nif, par date)
+        _ triage/recherche par montant impot
+    Les fonctions suivantes doivent être créer afin de pouvoir réaliser cela :
+        _ avoir la liste de tous les contribuables (avec triage/recherche nif (ASC/DESC), date (ASC/DESC), et montant (ASC/DESC)):
+            Contribuable[] Get_all_contribuables()
+        _ avoir la liste de tous les impots de tous les contribuables (avec triage payé ou pas, par date ASC/DESC, montant ASC/DESC) :
+            Impot_contribuable[] Get_all_impot_contribuables(select * from impot_contribuable)
+        _ avoir la liste des impots payés des contribuable (avec triage par date ASC/DESC, montant ASC/DESC) :
+            Impot_contribuable[] Get_impot_contribuables_paye(select * from impot_contribuable where paye= 1)
+        _ avoir la liste des impots non payés des contribuable (avec triage par date ASC/DESC, montant ASC/DESC) :
+            Impot_contribuable[] Get_impot_contribuables_non_paye(select * from impot_contribuable where paye= 0)
+        _ recherche de contribuables par nif :
+            Contribuable Get_contribuable_par_nif(nif)
+        _ avoir la liste de contribuables par date d'inscription :
+            Contribuable[] Get_contribuable_par_date(date)
+        _ triage/recherche des contribuables par nif ou date (ASC, DESC)
+        Créer d'autres fonctions nécessaires si besoin.
+    _ Page formulaire de paramétrage d'impôt :
+        Le formulaire(à partir de impot_modification) comprend Type_impot (liste déroulante), Nouvelle valeur (case à remplir), date_modification (date), et ainsi qu'un bouton valider. Après validation,  afficher un pop-up de si modifications réussites ou non. 
+        _ modifier le pourcentage/paramètres selon le type de impôt (manuellement et selon les nouvelles lois)
+        _ appliquer des opérations arithmétiques, logiques, et linéaires en fonction des règles fiscales en vigueur (selon les lois de finances)
+        _ stocker les paramètres de taxation en base de données après validation (dans la table impôt_modification et lors de l'utilisation de la  valeur de impôt_modification pour les calculs, utiliser la valeur de la table impôt_modification où la date_modification est la plus récente. Par exemple, pour le calcul d'une impôt de 2025, utiliser la valeur dans la table impôt_modification où la date_modification est égale à l'année 2025 en cours. Mais si la impôt en question est une impôt de 2023, utiliser la valeur dans la table impôt_modification où la date_modification est égale 2023. C'est-à-dire, pour le paiement d'une impôt d'une année N, utiliser la valeur dans la table impôt_modification où la date_modification est égale à l'année N. Tout cela est valable pour l'IRSA et la TVA, mais pour l'IR et l'IS, la formule à utiliser est paiement pour l'année N utiliser la valeur dans la table impôt_modification où la date_modification est égale année N-1.) 
+        _ Interpréter des règles fiscales via des formules arithmétiques et logiques (ex. : (revenu * 20%) + frais - déduction).
+    La fonction suivante doit être créer afin de pouvoir réaliser cela :
+        _ ajouter de nouvelles données dans la table impot_modification lors de la validation du formulaire
+        Créer d'autres fonctions nécessaires si besoin.
+    _ Formulaire de calcul d'impot :
+        Le formulaire(à partir de formulaire_calcul) comprend nif (case à remplir), date impot (date), type_impot (liste déroulante), et chiffre_affaire (case à remplir), depenses (case à remplir) selon le  type d'impot, ainsi qu'un bouton valider. Après validation, afficher un pop-up de si réussite ou erreur. Si réussite, afficher le montant à payer et la date de fin de paiement. 
+    Les fonctions suivantes doivent être créer afin de pouvoir réaliser cela :
+        _ savoir quel type_impot un contribuable est-il assujeti :
+            Type_impot[] Type_impot_assujeti(NIF, (date))
+        _ savoir quel pourcentage utilisé pour le calcul d'un impot donné :
+            double Pourcentage_utilise(Type_impot, date_sortie_impot)
+        _ calcul date de fin de paiement d'un impot :
+            DATE date_fin_paiement(date_debut, delai_paiement)
+        _ calculer un impot 
+        _ avoir le montant de l'impot à payer :
+            double impot_a_payer(Type_impot, Pourcentage_utilise, date)
+        Créer d'autres fonctions nécessaires si besoin.
+    _ Bouton de Logout
+
+_ Le côté contribuable aide surtout les contribuables à savoir les impots auxquels ils sont assujetis, les impots à payer, payés et non payés. Si on veut élargir le projet, on peut aussi mettre une option de paiement en ligne. 
+Lors du choix de contribuable au tout début, cela amène vers une page de Login pour pouvoir se connecter en tant que contribuable. Il peut y avoir plusieurs contribuables. Après avoir entrer le login et le mot de passe nécessaires, on est ensuite redirigé vers une page d'accueil. Au niveau de la page d'accueil, 3 choix de navigation peuvent être choisis : 
+    _ Page pour voir liste de tous les impôts du contribuable avec :
+        _ triage/recherche par impôts payés, non payés
+        _ triage/recherche par date (ASC/DESC)
+        _ triage/recherche par montant impot (ASC/DESC)
+    Les fonctions suivantes doivent être créer afin de pouvoir réaliser cela :
+        _ avoir la liste des impots d'un contribuable donné (avec triage payé ou pas, par date ASC/DESC, montant ASC/DESC) :
+            Impot_contribuable[] Get_impot_contribuable(select * from impot_contribuable where nif=?)
+        _ avoir la liste des impots d'un contribuable donné selon une date (avec triage payé ou pas, par date ASC/DESC, montant ASC/DESC) :
+            Impot_contribuable[] Get_impot_contribuable(select * from impot_contribuable where nif=? && date_debut=?)
+        _ avoir la liste des impots payés d'un contribuable (avec triage par date ASC/DESC, montant ASC/DESC) :
+            Impot_contribuable[] Get_impot_contribuable_paye(select * from impot_contribuable where nif=? && paye= 1)
+        _ avoir la liste des impots non payés d'un contribuable (avec triage par date ASC/DESC, montant ASC/DESC) :
+            Impot_contribuable[] Get_impot_contribuable_non_paye(select * from impot_contribuable where nif=? && paye= 0)
+        Créer d'autres fonctions nécessaires si besoin.
+    _ Création d'une page de formulaire(à partir de formulaire_calcul) pour remplir les infos du contribuable (nif(normalement récupéré dès la connexion du contribuable, mais peut être une case à remplir si  besoin), chiffre_affaire, dépense, ...) afin de savoir le type d'impôt que le contribuable doit payer ainsi que le montant à payer. Après validation, afficher un pop-up de si réussite ou erreur. Si réussite, afficher le montant à payer et la date de fin de paiement. 
+    Les fonctions suivantes doivent être créer afin de pouvoir réaliser cela :
+        _ savoir quel type_impot un contribuable est-il assujeti :
+            Type_impot[] Type_impot_assujeti(NIF, (date))
+        _ savoir quel pourcentage utilisé pour le calcul d'un impot donné :
+            double Pourcentage_utilise(Type_impot, date_sortie_impot)
+        _ calcul date de fin de paiement d'un impot :
+            DATE date_fin_paiement(date_debut, delai_paiement)
+        _ calculer un impot 
+        _ avoir le montant de l'impot à payer :
+            double impot_a_payer(Type_impot, Pourcentage_utilise, date)
+        Créer d'autres fonctions nécessaires si besoin.
+    _ Bouton de Logout
+
+Afin de simplifier la réalisation du projet, utiliser la base de données suivantes comme base, créer des données de test, et ajouter des modifications si nécessaires :
+DATABASE impot;
+CREATE TABLE super_admin (
+    id_super_admin SERIAL PRIMARY KEY,
+    login VARCHAR(255) NOT NULL,
+    mdp VARCHAR(255) NOT NULL
+);
+CREATE TABLE admin (
+    id_admin SERIAL PRIMARY KEY,
+    login VARCHAR(255) NOT NULL,
+    mdp VARCHAR(255) NOT NULL
+);
+CREATE TABLE contribuable (
+    nif SERIAL PRIMARY KEY,
+    mdp VARCHAR(255) NOT NULL,
+    nom VARCHAR(255) NOT NULL,
+    en_fonction BOOLEAN -- 0 non actif, 1 actif 
+);
+CREATE TABLE impot_type (
+    id_impot_type SERIAL PRIMARY KEY,
+    type VARCHAR(255) NOT NULL,
+    delai_paiement DOUBLE PRECISION
+);
+CREATE TABLE impot_modification (
+    id_impot_modification SERIAL PRIMARY KEY,
+    id_impot_type INT REFERENCES impot_type (id_impot_type),
+    valeur DOUBLE PRECISION,
+    date_modification DATE
+);
+CREATE TABLE impot_contribuable (
+    id_impot_contribuable SERIAL PRIMARY KEY,
+    nif INT REFERENCES contribuable (nif),
+    id_impot_type INT REFERENCES impot_type (id_impot_type),
+    montant_impot DOUBLE PRECISION, -- à calculer avec une fonction 
+    date_debut DATE,
+    date_fin_paiement DATE, -- à calculer avec une fonction 
+    date_paiement DATE,
+    paye BOOLEAN -- 0 non payé, 1 payé 
+);
+CREATE TABLE type_piece_comptable (
+    id_type_piece_comptable SERIAL PRIMARY KEY,
+    nom VARCHAR(255) NOT NULL
+);
+CREATE TABLE piece_comptable (
+    id_piece_comptable SERIAL PRIMARY KEY,
+    id_type_piece_comptable INT REFERENCES type_piece_comptable (id_type_piece_comptable),
+    nif INT REFERENCES contribuable (nif),
+    date_besoin DATE
+);
+CREATE TABLE formulaire_calcul (
+    id_formulaire_calcul SERIAL PRIMARY KEY,
+    nif INT REFERENCES contribuable (nif),
+    date_calcul DATE, -- pour savoir quelle valeur de impot_modification utilisée
+    id_impot_type INT REFERENCES impot_type (id_impot_type),
+    chiffre_affaire DOUBLE PRECISION,
+    depenses DOUBLE PRECISION
+);
+Créer toutes les entités en détails avec des commentaires, de même pour les controllers, les services, et autres. 
+
+Je suis un vrai débutant, voir je n'y connais rien du tout. Je veux que tu m'aides à réaliser le projet et à faire de moi un expert en détaillant chaque parties et étapes le plus clairement possible, et en commentant chaque code avec le plus d'explications possible (que ce soit pour le développement web ou mobile). Bien détailler les packages et les classes. Utiliser une approche modulaire et itérative pour la réalisation du projet.
+Réaliser l'architecture backend et frontend en parallèles afin de pouvoir tester chaque nouvelles fonctionnalités et tester petit à petit aussi. Par exemple, le côté admin d'abord (backend et frontend), puis le côté contribuable (backend et frontend), et le côté super_admin (backend et frontend).En séparant le développement en phases (Admin → Contribuable → Super Admin), tu peux tester et valider progressivement chaque module.
+Utiliser alors la structure src/main/java/com/example/impot/admin/controller/ (c'est-à-dire que les 3 côtés admin, contribuable, et super_admin ont chacun leurs controller, entity, service, et repository).
+Commencer avec le côté admin en réalisant en même temps le backend et le frontend, afin de pouvoir tester, depuis le début avec les dependencies (lombok, jpa, et autres nécessaires afin de faciliter la création du projet) nécessaires au projet en utilisant Spring Initializr, les configurations nécessaires et les codes bien commentés et détaillés avec toutes les fonctionnalités mentionnées et nécessaires.
+Bien séparer aussi les dossiers pour le frontend et backend.
+
+
+Sécurisation avec JWT pour l’authentification.
+
